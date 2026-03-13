@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>TOOL LNHAT</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:linear-gradient(180deg,#001a1a,#003333,#004d4d);
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+color:white;
+overflow:hidden;
+}
+
+.container{
+width:92%;
+max-width:420px;
+text-align:center;
+z-index:2;
+
+backdrop-filter:blur(12px);
+background:rgba(255,255,255,0.05);
+padding:25px;
+border-radius:25px;
+}
+
+.title{
+font-size:34px;
+font-weight:bold;
+letter-spacing:2px;
+margin-bottom:10px;
+}
+
+.timer{
+color:#ffd700;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:16px;
+border-radius:30px;
+border:none;
+margin-bottom:15px;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:16px;
+margin:12px 0;
+border:none;
+border-radius:30px;
+font-size:18px;
+font-weight:bold;
+
+background:linear-gradient(90deg,#5df2c5,#7ad8ff);
+
+box-shadow:
+0 0 15px rgba(0,255,200,0.7),
+0 0 40px rgba(0,255,255,0.5);
+
+cursor:pointer;
+transition:0.25s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+.ingame{
+color:#ffe066;
+margin:15px 0;
+font-size:18px;
+}
+
+#tool{
+display:none;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+pointer-events:none;
+}
+
+.console{
+width:100%;
+height:170px;
+background:#000;
+border-radius:15px;
+margin-top:15px;
+padding:12px;
+text-align:left;
+font-family:monospace;
+font-size:14px;
+color:#00ff66;
+overflow:auto;
+box-shadow:0 0 15px rgba(0,0,0,0.8) inset;
+}
+
+</style>
+</head>
+
+<body>
+
+<canvas id="stars"></canvas>
+<canvas id="sakura"></canvas>
+
+<div class="container">
+
+<div class="title">TOOL LNHAT</div>
+
+<div id="keyscreen">
+
+<p>Mua key vip ib: <b>Long Nhật</b></p>
+
+<input id="keyinput" placeholder="Nhập key">
+
+<button onclick="enterTool()">XÁC NHẬN</button>
+
+</div>
+
+<div id="tool">
+
+<div class="timer">
+Thời gian sử dụng: <span id="time"></span>
+</div>
+
+<input id="idgame" placeholder="Nhập ID Game">
+
+<button onclick="login()">ĐĂNG NHẬP</button>
+
+<div class="ingame" id="name">Tên Ingame: ---</div>
+
+<button onclick="checkMail()">CHECK MAIL XT</button>
+<button>SPAM LOGIN</button>
+<button>CHANGE MAIL</button>
+<button>BAND 15 DAY</button>
+
+<div class="console" id="console"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function enterTool(){
+document.getElementById("keyscreen").style.display="none";
+document.getElementById("tool").style.display="block";
+startTimer();
+}
+
+function startTimer(){
+
+let time=86400;
+
+setInterval(function(){
+
+let h=Math.floor(time/3600);
+let m=Math.floor((time%3600)/60);
+let s=time%60;
+
+document.getElementById("time").innerHTML=
+h+":"+(m<10?"0"+m:m)+":"+(s<10?"0"+s:s);
+
+time--;
+
+if(time<0){
+alert("Hết thời gian");
+location.reload();
+}
+
+},1000);
+
+}
+
+function login(){
+
+let id=document.getElementById("idgame").value;
+
+if(id==""){
+alert("Nhập ID trước");
+}else{
+
+document.getElementById("name").innerHTML="Tên Ingame: ♧ ẳn_danh 《♧";
+
+}
+
+}
+
+function checkMail(){
+
+let box=document.getElementById("console");
+box.innerHTML="";
+
+let logs=[
+"[+] Connecting server...",
+"[+] Checking mail verify...",
+"[+] Mail: ********@g****.com",
+"[+] Status: VERIFIED",
+"[+] Pass Account: *****"
+];
+
+let i=0;
+
+let interval=setInterval(function(){
+
+if(i<logs.length){
+
+box.innerHTML+=logs[i]+"<br>";
+box.scrollTop=box.scrollHeight;
+
+i++;
+
+}else{
+
+clearInterval(interval);
+
+}
+
+},800);
+
+}
+
+</script>
+
+</body>
+</html>
